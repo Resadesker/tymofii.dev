@@ -1,365 +1,533 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tymofii Nosov - Portfolio</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tymofii Nosov — Curriculum Vitae</title>
+<meta name="description" content="Tymofii Nosov — Computer Science student at HTL Dornbirn, Austria. Olympiad in Informatics finalist, robotics team lead, software developer." />
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vsalvino/computer-modern@main/fonts/serif.css">
+<style>
+  :root{
+    --paper:#fbfbf9;
+    --ink:#111111;
+    --muted:#4a4a4a;
+    --faint:#8a8a8a;
+    --hair:#111111;
+    --hair-light:#d3d1c9;
+    --link:#0645ad;
+  }
 
-  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Montserrat&display=swap&subset=latin,cyrillic" rel="stylesheet">
-  <style>
-    /* Reset & Base Styles */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Computer Modern Serif","CMU Serif", Georgia, "Times New Roman", serif;
+    font-size:17px;
+    line-height:1.58;
+  }
+
+  a{ color:var(--link); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  a:focus-visible{ outline:1px dashed var(--ink); outline-offset:2px; }
+
+  .page{
+    max-width:700px;
+    margin:0 auto;
+    padding:4.5rem 1.75rem 4rem;
+  }
+
+  body.is-loading .page{
+    opacity:0;
+  }
+  body.is-ready .page{
+    animation:pageFadeIn 0.75s ease-out both;
+  }
+  body.is-ready header.title-block,
+  body.is-ready .abstract,
+  body.is-ready section.doc-section > h2,
+  body.is-ready section.doc-section > hr,
+  body.is-ready .entry,
+  body.is-ready .lang-row,
+  body.is-ready blockquote.hobby p,
+  body.is-ready footer.doc-footer{
+    opacity:0;
+    animation:fadeInUp 0.5s ease-out forwards;
+  }
+  body.is-ready .abstract{ animation-delay:0.08s; }
+  body.is-ready section.doc-section > h2,
+  body.is-ready section.doc-section > hr{ animation-delay:0.16s; }
+  body.is-ready .entry:nth-of-type(1),
+  body.is-ready .lang-row:nth-of-type(1),
+  body.is-ready blockquote.hobby p:nth-child(1){ animation-delay:0.3s; }
+  body.is-ready .entry:nth-of-type(2),
+  body.is-ready .lang-row:nth-of-type(2),
+  body.is-ready blockquote.hobby p:nth-child(2){ animation-delay:0.4s; }
+  body.is-ready .entry:nth-of-type(3),
+  body.is-ready .lang-row:nth-of-type(3){ animation-delay:0.5s; }
+  body.is-ready .entry:nth-of-type(4),
+  body.is-ready .lang-row:nth-of-type(4){ animation-delay:0.6s; }
+  body.is-ready .entry:nth-of-type(5),
+  body.is-ready .lang-row:nth-of-type(5){ animation-delay:0.7s; }
+  body.is-ready .lang-row:nth-of-type(6){ animation-delay:0.8s; }
+  body.is-ready footer.doc-footer{ animation-delay:0.95s; }
+  @keyframes pageFadeIn{
+    from{ opacity:0; }
+    to{ opacity:1; }
+  }
+  @keyframes fadeInUp{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* ---------- Title block ---------- */
+  header.title-block{
+    position:relative;
+    text-align:center;
+    padding-right:0;
+  }
+  header.title-block h1{
+    font-variant:small-caps;
+    font-size:2.5rem;
+    font-weight:700;
+    letter-spacing:0.02em;
+    margin-bottom:0.35rem;
+  }
+  .subtitle{
+    font-style:italic;
+    font-size:1.06rem;
+    color:var(--muted);
+    margin-bottom:0.65rem;
+  }
+  .contact-line{
+    font-size:0.93rem;
+    color:var(--ink);
+  }
+  .contact-line .sep{ color:var(--faint); margin:0 0.55em; }
+  .nowrap{ white-space:nowrap; }
+
+  .photo{
+    position:absolute;
+    top:0;
+    right:0;
+    width:84px;
+    height:84px;
+    border:1px solid var(--ink);
+    border-radius:50%;
+    padding:3px;
+    background:var(--paper);
+    overflow:hidden;
+  }
+  .photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    border-radius:50%;
+    filter:grayscale(12%);
+  }
+
+  .rule-heavy{ border:none; border-top:1.5px solid var(--hair); margin:1.6rem 0 3px; }
+  .rule-light{ border:none; border-top:1px solid var(--hair); margin:0 0 2.75rem; }
+
+  /* ---------- Abstract ---------- */
+  .abstract{ margin-bottom:2.9rem; }
+  .abstract p{
+    text-align:justify;
+    hyphens:auto;
+  }
+  .abstract .label{ font-weight:700; font-variant:small-caps; }
+
+  /* ---------- Sections ---------- */
+  section.doc-section{ margin-bottom:2.7rem; }
+  section.doc-section h2{
+    font-size:1.14rem;
+    font-weight:700;
+    margin-bottom:0.2rem;
+  }
+  section.doc-section h2 .num{ color:var(--muted); font-weight:400; margin-right:0.35em; }
+  section.doc-section > hr{
+    border:none;
+    border-top:1px solid var(--hair);
+    margin-bottom:1.3rem;
+  }
+
+  /* ---------- Entries ---------- */
+  .entry{
+    display:grid;
+    grid-template-columns:132px 1fr;
+    column-gap:1.3rem;
+    margin-bottom:1.4rem;
+  }
+  .entry:last-child{ margin-bottom:0; }
+  .entry .when{
+    font-size:0.85rem;
+    color:var(--muted);
+    text-align:right;
+    padding-top:0.2rem;
+    font-variant-numeric:tabular-nums;
+    line-height:1.4;
+    white-space:nowrap;
+  }
+  .entry .what h3{
+    font-size:1rem;
+    font-weight:700;
+    display:inline;
+  }
+  .entry .what .org{ font-style:italic; font-weight:400; }
+  .entry .where{
+    font-size:0.88rem;
+    color:var(--muted);
+    font-style:italic;
+    margin:0.15rem 0 0.5rem;
+  }
+  .entry ul.detail-list{
+    list-style:none;
+  }
+  .entry ul.detail-list li{
+    position:relative;
+    padding-left:1.05rem;
+    margin-bottom:0.3rem;
+    text-align:justify;
+  }
+  .entry ul.detail-list li::before{
+    content:"–";
+    position:absolute;
+    left:0;
+    color:var(--muted);
+  }
+  .entry .awards{
+    font-size:0.88rem;
+    font-style:italic;
+    color:var(--muted);
+    margin-top:0.4rem;
+  }
+  .entry .awards b{ font-style:normal; font-variant:small-caps; }
+
+  /* ---------- Languages (dot-leader table) ---------- */
+  .lang-row{
+    display:flex;
+    align-items:baseline;
+    margin-bottom:0.55rem;
+    font-size:0.98rem;
+  }
+  .lang-row .fill{
+    flex:1;
+    border-bottom:1px dotted #9a9890;
+    margin:0 0.6em 0.32em;
+  }
+  .lang-row .level{
+    font-variant:small-caps;
+    letter-spacing:0.02em;
+    color:var(--muted);
+  }
+
+  /* ---------- Hobbies ---------- */
+  blockquote.hobby{
+    font-style:italic;
+    color:var(--muted);
+    padding-left:1.4rem;
+    border-left:2px solid var(--hair-light);
+  }
+  blockquote.hobby p + p{ margin-top:0.5rem; }
+
+  /* ---------- Footer ---------- */
+  footer.doc-footer{
+    margin-top:3.5rem;
+    padding-top:1.5rem;
+    border-top:1px solid var(--hair-light);
+    text-align:center;
+  }
+  footer.doc-footer .contact-repeat{ font-size:0.92rem; margin-bottom:0.6rem; }
+  footer.doc-footer .contact-repeat .sep{ color:var(--faint); margin:0 0.5em; }
+  footer.doc-footer .compiled{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size:0.76rem;
+    color:var(--faint);
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    body.is-ready .page,
+    body.is-ready header.title-block,
+    body.is-ready .abstract,
+    body.is-ready section.doc-section > h2,
+    body.is-ready section.doc-section > hr,
+    body.is-ready .entry,
+    body.is-ready .lang-row,
+    body.is-ready blockquote.hobby p,
+    body.is-ready footer.doc-footer{
+      animation:none;
+      opacity:1;
+      transform:none;
     }
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background-color: #ffffff;
-      color: #333;
-      line-height: 1.6;
-      font-size: 16px;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      font-family: 'Poppins', sans-serif;
-      color: #222;
-      margin-bottom: 1rem;
-    }
-    a {
-      color: #2575fc;
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-    a:hover {
-      color: #6a11cb;
-    }
-    
-    header {
-      max-width: 800px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2rem 1rem;
-      border-bottom: 1px solid #ddd;
-    }
-    header h1 {
-      font-size: 2.5rem;
-    }
-    .profile-photo {
-      width: 100px;
-      height: 100px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid #ddd;
-    }
-    
-    /* Main Content Container */
-    main {
-      max-width: 800px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-    .section {
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeIn 0.8s forwards;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    
-    /* Typewriter Greeting */
-    #greeting {
-      font-size: 1.5rem;
-      font-weight: 700;
-      min-height: 2.4rem;
-      margin-bottom: 1rem;
-      /* blinking cursor */
-      border-right: 2px solid #2575fc;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-    
-    /* Bullet Lists */
-    ul.stichpunkte {
-      list-style: none;
-      padding-left: 0;
-    }
-    ul.stichpunkte li {
-      position: relative;
-      padding-left: 20px;
-      margin-bottom: 0.75rem;
-      opacity: 0;
-      transform: translateX(-20px);
-      animation: slideIn 0.5s forwards;
-    }
-    ul.stichpunkte li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: #2575fc;
-      font-weight: bold;
-    }
-    /* animation delays */
-    ul.stichpunkte li:nth-child(1) { animation-delay: 0.2s; }
-    ul.stichpunkte li:nth-child(2) { animation-delay: 0.4s; }
-    ul.stichpunkte li:nth-child(3) { animation-delay: 0.6s; }
-    ul.stichpunkte li:nth-child(4) { animation-delay: 0.8s; }
-    ul.stichpunkte li:nth-child(5) { animation-delay: 1s; }
-    ul.stichpunkte li:nth-child(6) { animation-delay: 1.2s; }
-    
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateX(-20px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    
-    /* Languages Section */
-    #languages h2 {
-      margin-bottom: 1rem;
-    }
-    .language-item {
-      display: flex;
-      align-items: center;
-      margin-bottom: 0.75rem;
-    }
-    .language-name {
-      width: 150px;
-      font-size: 0.95rem;
-    }
-    .progress-container {
-      flex: 1;
-      background-color: #e0e0e0;
-      border-radius: 10px;
-      height: 10px;
-      overflow: hidden;
-      margin-left: 1rem;
-    }
-    .progress {
-      height: 100%;
-      width: 0;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #6a11cb, #2575fc);
-      animation: loadBar 2s forwards;
-    }
-    @keyframes loadBar {
-      to { width: var(--target-width); }
-    }
-    
-    /* Contact Section */
-    #contact h2 {
-      margin-bottom: 1rem;
-    }
-    #contact p {
-      margin-bottom: 0.75rem;
-      font-size: 1rem;
-    }
-    
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 1rem;
-      border-top: 1px solid #ddd;
-      font-size: 0.9rem;
-    }
-    
-    @media (max-width: 600px) {
-      header {
-        flex-direction: column;
-      }
-      .profile-photo {
-        margin-top: 1rem;
-      }
-      .language-name {
-        width: 100px;
-      }
-    }
-  </style>
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    body{ font-size:12pt; }
+    .page{ max-width:100%; padding:0; }
+    a{ color:var(--ink); }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:600px){
+    .page{ padding:3rem 1.25rem 3rem; }
+    header.title-block{ padding-top:0; }
+    .photo{ position:static; margin:0 auto 1.1rem; }
+    header.title-block h1{ font-size:2.1rem; }
+    .entry{ grid-template-columns:1fr; row-gap:0.15rem; }
+    .entry .when{ text-align:left; padding-top:0; }
+  }
+</style>
 </head>
-<body>
-  <header>
+<body class="is-loading">
+
+<div class="page">
+
+  <header class="title-block">
+    <div class="photo">
+      <img src="avatar.png" alt="Portrait of Tymofii Nosov">
+    </div>
     <h1>Tymofii Nosov</h1>
-    <img src="avatar.png" alt="Tymofii's Photo" class="profile-photo">
+    <p class="subtitle">Computer Science Student &amp; Algorithms Enthusiast</p>
+    <p class="contact-line">
+      <a href="mailto:contact@tymofii.dev">contact@tymofii.dev</a>
+      <span class="sep">·</span>
+      <a href="https://www.linkedin.com/in/tim-nosov" target="_blank" rel="noopener">linkedin.com/in/tim-nosov</a>
+      <span class="sep">·</span>
+      <a href="https://github.com/Resadesker" target="_blank" rel="noopener">github.com/Resadesker</a>
+      <span class="sep">·</span>
+      <span class="nowrap">Vorarlberg,&nbsp;Austria</span>
+    </p>
   </header>
+  <hr class="rule-heavy"><hr class="rule-light">
 
-  <main>
-    <div id="greeting"></div>
-    
-    <p>I am Tim, a Computer Scientist and an Algorithms Enthusiast studying at HTL Dornbirn in Austria, Vorarlberg.</p>
-    
-    <br>
-    <section id="work" class="section">
-      <h2>Work Experience</h2>
-      <ul class="stichpunkte">
-        <li>
-          <strong>Intern - UI Testing Automation Developer</strong> at OMICRON electronics GmbH (5 weeks, Jul 2024 – Aug 2024 in Klaus, Vorarlberg, Austria)
-          <br><em>Rewrote the entire codebase for UI testing of an unreleased application for conducting electric tests, ensuring minimized encapsulation and making it easier to develop and maintain, using C# and Appium
-          <br>Implemented a multiplatform automatic file saving system for iOS, Android and Windows using .NET MAUI</em>
-        </li>
-        <li>
-          <strong>Intern - Software Developer</strong> at Rhomberg Bau Gruppe (8 weeks, Jul 2024 – Aug 2024 in Bregenz, Vorarlberg, Austria)
-          <br><em>Flutter Web &amp; Mobile App Development, Data Analytics from Q-tainer for automated construction site (machine & environmental data) supervision</em>
-        </li>
-        <li>
-          <strong>Intern - Data Scientist</strong> at Rhomberg Bau Gruppe (6 weeks, Jul 2023 – Aug 2023 in Bregenz, Vorarlberg, Austria)  
-          <br><em>Developed an AI for soil report analysis, implemented OCR &amp; data collection from large texts and a chatbot for the data. Worked on data-driven security analytics, analyzed login attacks and verified 2FA usage</em>
-        </li>
-      </ul>
-    </section>
+  <section class="abstract">
+    <p><span class="label">Abstract.</span>
+      I'm Tim, a computer science student at HTL Dornbirn in Austria, focused on algorithms and
+      computational problems. I am a National Finalist at the Austrian Olympiad in Informatics
+      (2026) and have interned in UI test automation, mobile development, and data science. My
+      extracurricular work spans robotics — a Judges' Choice Award at Botball ECER 2025 — and
+      entrepreneurship, placing 2nd at Jugend Innovativ 2025.
+    </p>
+  </section>
 
-    <section id="education" class="section">
-      <h2>Education</h2>
-      <ul class="stichpunkte">
-        <li>
-          <strong>HTL Dornbirn</strong> (Sep 2022 – Jul 2027)  
-          <br><em>High School Diploma in Business Informatics (Wirtschaftsingenieur Betriebsinformatik) – Grade 9 to 13</em>
-        </li>
-        <li>
-          <strong>Mittelschule Zwischenwasser</strong> (Mar 2022 – Jul 2022)  
-          <br><em>Middle School Diploma (Grade 8, Activities: French)</em>
-        </li>
-        <li>
-          <strong>Lyceum № 10 in Marhanets, Ukraine</strong> (Sep 2014 – Jun 2023)  
-          <br><em>Primary &amp; Middle School specialized in Mathematics (Grades 1 to 9)</em>
-          <br><em>Last grade done online due to war in Ukraine.</em>
-        </li>
-      </ul>
-    </section>
+  <section class="doc-section" id="work">
+    <h2><span class="num">1.</span>Work Experience</h2>
+    <hr>
 
-    <section id="projects" class="section">
-      <h2>Projects &amp; Extracurriculars</h2>
-      <ul class="stichpunkte">
-        <li>
-          <strong>Austrian Olympiad in Informatics </strong> - 2026 National Finalist
-          <br>One of 23 selected competitors to attend a 5-day training camp and a 2-day competition for IOI and CEOI selection.
-          <br>Attended a 10-day DSA course at TU Wien in Vienna, Austria by former IOI participants and TU professors in 2024 to 2026 as a part of the national pre-finals competition among 40 participants.
-        </li> 
-        <li>
-          <strong>Botball</strong> (2025-2026) - Leader of my School's Robotics Team
-          <br>One of 5 team members, responsible for OpenCV and high-level software design.
-          <br>Participant in the Botball ECER 2025 Innsbruck & ECER 2026 St. Pölten competitions.
-          <br>"Judges' Choice Award" for our Paper and Student Talk at ECER 2025, our paper selected for presentation in both years.
-        </li>
-        <li>
-          <strong>IncluNet</strong> (2024-2025) - Software Developer & Team Lead
-          <br>2nd place & €2000,- prize at national Jugend Innovativ 2025 finals in Vienna, category "Entrepreneurship".
-          <br>1st place & Best Design Award at InnoDays 2024 Social Innovation.
-          <br>A social network concept for disabled & illiterate people.
-          <br>Created with consulting of Caritas Werkstätten & Lebenshilfe Vorarlberg.
-          <br>I managed a team of 3 people and was a React Native Developer.
-          <br>Project created by my school's "Entrepreneuship" club members.
-        </li>
-        <li>
-          <strong>Austrian Olympiad in Mathematics</strong> (2025-2027)
-          <br>Mathematics enthusiast.
-          <br>Maths Olympiad school course participant, student representative of the school's maths club.
-        </li>
-        <li>
-          <strong>Countryballs: Evolution</strong> (2024) - Software Developer & Team Lead
-          <br>A mobile game covering all historical eras of Greece. A lot of history research was put into it! 
-          <br>I managed a team of 5 people and was the only Unity Developer.
-          <br>Download <a href="https://play.google.com/store/apps/details?id=com.Fruxel.CountryballsEvolution" target="_blank">here</a>.
-        </li>
-        <li>
-          <strong>YouTuber</strong> (2021) - Game Development
-          <br>In 2021, I grew my YouTube channel <a href="https://www.youtube.com/@resadesker" target="_blank">"Resadesker"</a> to 18.000 subscribers as a hobby.
-          <br>I turned it into a source of passive income and gained some business and marketing experience.
-        </li>
-      </ul>
-    </section>
+    <div class="entry">
+      <div class="when">Jul – Aug 2024</div>
+      <div class="what">
+        <h3>UI Testing Automation Developer</h3><span class="org">, OMICRON electronics GmbH</span>
+        <p class="where">Klaus, Vorarlberg,&nbsp;Austria — internship, 5 weeks</p>
+        <ul class="detail-list">
+          <li>Rewrote the UI testing codebase for an unreleased electric-test application, reducing encapsulation to improve maintainability, using C# and Appium</li>
+          <li>Implemented a multi-platform automatic file-saving system for iOS, Android, and Windows using .NET MAUI</li>
+        </ul>
+      </div>
+    </div>
 
-    <section id="languages" class="section">
-      <h2>Languages</h2>
-      <div class="language-item">
-        <div class="language-name">Russian (Native)</div>
-        <div class="progress-container">
-          <div class="progress" style="--target-width: 100%;"></div>
-        </div>
+    <div class="entry">
+      <div class="when">Jul – Aug 2024</div>
+      <div class="what">
+        <h3>Software Developer</h3><span class="org">, Rhomberg Bau Gruppe</span>
+        <p class="where">Bregenz, Vorarlberg,&nbsp;Austria — internship, 8 weeks</p>
+        <ul class="detail-list">
+          <li>Built Flutter web and mobile applications for automated construction-site supervision</li>
+          <li>Developed data analytics pipelines from Q-tainer machine and environmental sensor data</li>
+        </ul>
       </div>
-      <div class="language-item">
-        <div class="language-name">Ukrainian (Native)</div>
-        <div class="progress-container">
-          <div class="progress" style="--target-width: 100%;"></div>
-        </div>
-      </div>
-      <div class="language-item">
-        <div class="language-name">English (C1)</div>
-        <div class="progress-container">
-          <div class="progress" style="--target-width: 100%;"></div>
-        </div>
-      </div>
-      <div class="language-item">
-        <div class="language-name">German (C1)</div>
-        <div class="progress-container">
-          <div class="progress" style="--target-width: 100%;"></div>
-        </div>
-      </div>
-      <div class="language-item">
-        <div class="language-name">Spanish (B1)</div>
-        <div class="progress-container">
-          <div class="progress" style="--target-width: 60%;"></div>
-        </div>
-      </div>
-      <div class="language-item">
-        <div class="language-name">French (B1)</div>
-        <div class="progress-container">
-          <div class="progress" style="--target-width: 60%;"></div>
-        </div>
-      </div>
-    </section>
-    
-    <section id="hobbies" class="section">
-      <h2>Hobbies</h2>
-      <p>In my free time, I enjoy hiking, learning languages and looking for new challenges.</p>
-      <p>Wanna spend 2 weeks walking to Italy across the mountains? I'm in!</p>
-    </section>
-    
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:contact@tymofii.dev">contact@tymofii.dev</a></p>
-      <p>LinkedIn: <a href="https://www.linkedin.com/in/tim-nosov" target="_blank">My LinkedIn</a></p>
-      <p>GitHub: <a href="https://github.com/Resadesker" target="_blank">My GitHub</a></p>
-    </section>
-  </main>
+    </div>
 
-  <footer>
-    <p>&copy; 2025 Tymofii Nosov. All rights reserved.</p>
+    <div class="entry">
+      <div class="when">Jul – Aug 2023</div>
+      <div class="what">
+        <h3>Data Scientist</h3><span class="org">, Rhomberg Bau Gruppe</span>
+        <p class="where">Bregenz, Vorarlberg,&nbsp;Austria — internship, 6 weeks</p>
+        <ul class="detail-list">
+          <li>Developed an AI system for soil report analysis, including OCR and data extraction from large texts, plus a chatbot for querying the data</li>
+          <li>Analyzed login attack patterns and verified 2FA usage as part of data-driven security analytics</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="education">
+    <h2><span class="num">2.</span>Education</h2>
+    <hr>
+
+    <div class="entry">
+      <div class="when">2022 – 2027</div>
+      <div class="what">
+        <h3>HTL Dornbirn</h3>
+        <p class="where">Vorarlberg,&nbsp;Austria</p>
+        <ul class="detail-list">
+          <li>High School Diploma in Business Informatics (Wirtschaftsingenieur Betriebsinformatik), Grades 9–13</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">Mar – Jul 2022</div>
+      <div class="what">
+        <h3>Mittelschule Zwischenwasser</h3>
+        <p class="where">Vorarlberg,&nbsp;Austria</p>
+        <ul class="detail-list">
+          <li>Middle School Diploma, Grade 8 — activities included French</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">2014 – 2023</div>
+      <div class="what">
+        <h3>Lyceum № 10</h3>
+        <p class="where">Marhanets,&nbsp;Ukraine</p>
+        <ul class="detail-list">
+          <li>Primary and middle school specialized in mathematics, Grades 1–9</li>
+          <li>Final year completed online due to the war in Ukraine</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="projects">
+    <h2><span class="num">3.</span>Projects &amp; Extracurriculars</h2>
+    <hr>
+
+    <div class="entry">
+      <div class="when">2026</div>
+      <div class="what">
+        <h3>Austrian Olympiad in Informatics</h3><span class="org">, National Finalist</span>
+        <ul class="detail-list">
+          <li>One of 23 competitors selected for a 5-day training camp and 2-day competition for IOI and CEOI selection</li>
+          <li>Attended a 10-day DSA course at TU Wien, taught by former IOI participants and TU professors, as part of the national pre-finals competition among 40 participants (2024–2026)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">2025 – 2026</div>
+      <div class="what">
+        <h3>Botball</h3><span class="org">, School Robotics Team — Leader</span>
+        <ul class="detail-list">
+          <li>One of 5 team members, responsible for OpenCV and high-level software design</li>
+          <li>Competed at Botball ECER 2025 (Innsbruck) and ECER 2026 (St. Pölten); paper selected for presentation both years</li>
+        </ul>
+        <p class="awards"><b>Award —</b> Judges' Choice Award, Paper &amp; Student Talk, ECER 2025</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">2024 – 2025</div>
+      <div class="what">
+        <h3>IncluNet</h3><span class="org">, Software Developer &amp; Team Lead</span>
+        <ul class="detail-list">
+          <li>A social network concept for disabled and illiterate people, developed with consulting from Caritas Werkstätten and Lebenshilfe Vorarlberg</li>
+          <li>Led a team of 3 as a React Native developer; project originated within HTL Dornbirn's Entrepreneurship club</li>
+        </ul>
+        <p class="awards"><b>Awards —</b> 2nd Place &amp; €2,000, Jugend Innovativ 2025 (Entrepreneurship); 1st Place &amp; Best Design, InnoDays 2024 Social Innovation</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">2025 – 2027</div>
+      <div class="what">
+        <h3>Austrian Olympiad in Mathematics</h3>
+        <ul class="detail-list">
+          <li>Mathematics olympiad school course participant and student representative of the school's mathematics club</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">Formerly</div>
+      <div class="what">
+        <h3>Game Development</h3>
+        <ul class="detail-list">
+          <li>Earlier work as a game development enthusiast, building small independent projects</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="languages">
+    <h2><span class="num">4.</span>Languages</h2>
+    <hr>
+    <div class="lang-row"><span>Russian</span><span class="fill"></span><span class="level">Native</span></div>
+    <div class="lang-row"><span>Ukrainian</span><span class="fill"></span><span class="level">Native</span></div>
+    <div class="lang-row"><span>English</span><span class="fill"></span><span class="level">C2</span></div>
+    <div class="lang-row"><span>German</span><span class="fill"></span><span class="level">C2</span></div>
+    <div class="lang-row"><span>Spanish</span><span class="fill"></span><span class="level">B1</span></div>
+    <div class="lang-row"><span>French</span><span class="fill"></span><span class="level">B1</span></div>
+  </section>
+
+  <section class="doc-section" id="hobbies">
+    <h2><span class="num">5.</span>Hobbies</h2>
+    <hr>
+    <blockquote class="hobby">
+      <p>In my free time, I enjoy hiking, learning languages, and looking for new challenges.</p>
+      <p>Wanna spend two weeks walking to Italy across the mountains? I'm in.</p>
+    </blockquote>
+  </section>
+
+  <footer class="doc-footer">
+    <p class="contact-repeat">
+      <a href="mailto:contact@tymofii.dev">contact@tymofii.dev</a>
+      <span class="sep">·</span>
+      <a href="https://www.linkedin.com/in/tim-nosov" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="sep">·</span>
+      <a href="https://github.com/Resadesker" target="_blank" rel="noopener">GitHub</a>
+    </p>
+    <p class="compiled">% last updated — <time id="last-updated">July 2026</time></p>
+    <p style="margin-top:0.6rem; font-size:0.8rem; color:var(--faint);">&copy; <span id="copyright-year">2026</span> Tymofii Nosov</p>
   </footer>
 
-  <script>
-    const greetings = ["Hello!", "Hallo!", "Привіт!", "Salut!", "Servus!", "Привет!"];
-    let currentGreetingIndex = 0;
-    let currentCharIndex = 0;
-    const greetingElement = document.getElementById("greeting");
+</div>
 
-    function typeGreeting() {
-      const currentGreeting = greetings[currentGreetingIndex];
-      if (currentCharIndex < currentGreeting.length) {
-        greetingElement.textContent += currentGreeting.charAt(currentCharIndex);
-        currentCharIndex++;
-        setTimeout(typeGreeting, 120);
-      } else {
-        setTimeout(() => {
-          greetingElement.textContent = "";
-          currentCharIndex = 0;
-          currentGreetingIndex = (currentGreetingIndex + 1) % greetings.length;
-          setTimeout(typeGreeting, 300);
-        }, 2000);
-      }
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.remove("is-loading");
+    document.body.classList.add("is-ready");
+
+    const year = document.getElementById("copyright-year");
+    if (year) {
+      year.textContent = new Date().getFullYear();
     }
 
-    document.addEventListener("DOMContentLoaded", typeGreeting);
-  </script>
+    const lastUpdated = document.getElementById("last-updated");
+    if (!lastUpdated) return;
 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JV87RRRCHL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+    fetch("https://api.github.com/repos/Resadesker/tymofii.dev/commits?per_page=1")
+      .then((response) => {
+        if (!response.ok) throw new Error("GitHub request failed");
+        return response.json();
+      })
+      .then(([commit]) => {
+        const committedAt = commit?.commit?.committer?.date;
+        if (!committedAt) return;
 
-    gtag('config', 'G-JV87RRRCHL');
-  </script>
+        const date = new Date(committedAt);
+        lastUpdated.dateTime = date.toISOString().slice(0, 10);
+        lastUpdated.textContent = new Intl.DateTimeFormat("en", {
+          month:"long",
+          day:"numeric",
+          year:"numeric"
+        }).format(date);
+      })
+      .catch(() => {});
+  });
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JV87RRRCHL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JV87RRRCHL');
+</script>
+
 </body>
 </html>
